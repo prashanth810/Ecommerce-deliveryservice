@@ -12,6 +12,9 @@ import startGrpcServer from "./grpc/Grpcserver.js";
 import { startReconciler } from "./grpc/Reconcile.js";
 import { initSocket } from "./socket/Socket.js";
 import healthRouter from "./health/health.routes.js";
+// Swagger imports
+import swaggerUi from "swagger-ui-express";
+import swaggerSpec from "./config/swagger.js";
 
 const app = express();
 
@@ -48,6 +51,9 @@ app.get("/", (req, res) => {
     res.status(200).json({ success: true, message: "Rider service is running properly !!!" });
 });
 
+// Swagger documentation
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
 // rider register / login / onboarding / profile  (Riderroutes.js)
 // deliveries (Deliveryroutes.js) and the customer delivery otp (Otproutes.js)
 // admin rider verification (Adminroutes.js)
@@ -81,6 +87,7 @@ ConnectionDB()
     .then(() => {
         server.listen(PORT, () => {
             console.log(`Rider service is running on port ${PORT}`);
+            console.log(`Swagger Docs: http://localhost:${PORT}/api-docs`);
         });
 
         startGrpcServer();
