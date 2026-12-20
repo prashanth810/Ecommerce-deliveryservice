@@ -178,11 +178,15 @@ Adminrouter.get("/admin/riders/:id", limit(30), AdminAuth, getRiderById);
  *           schema:
  *             type: object
  *             properties:
+ *               verified:
+ *                 type: boolean
+ *                 description: Set true to approve and activate the rider; false rejects the application.
+ *                 example: true
  *               action:
  *                 type: string
  *                 enum: [approve, reject]
- *                 default: approve
- *                 example: approve
+ *                 description: Legacy alternative to verified.
+ *                 example: reject
  *               reason:
  *                 type: string
  *                 description: Rejection reason (used when action is reject)
@@ -240,10 +244,14 @@ Adminrouter.get("/admin/riders/:id", limit(30), AdminAuth, getRiderById);
  *           schema:
  *             type: object
  *             properties:
+ *               verified:
+ *                 type: boolean
+ *                 description: Set true to approve and activate the rider; false rejects the application.
+ *                 example: true
  *               action:
  *                 type: string
  *                 enum: [approve, reject]
- *                 default: approve
+ *                 description: Legacy alternative to verified.
  *                 example: reject
  *               reason:
  *                 type: string
@@ -294,11 +302,15 @@ Adminrouter.post("/admin/riders/:id/verify", limit(20), AdminAuth, verifyRider);
  *           schema:
  *             type: object
  *             properties:
+ *               verified:
+ *                 type: boolean
+ *                 description: Set true to approve and activate the rider; false rejects the application.
+ *                 example: true
  *               action:
  *                 type: string
  *                 enum: [approve, reject]
- *                 default: approve
- *                 example: approve
+ *                 description: Legacy alternative to verified.
+ *                 example: reject
  *               reason:
  *                 type: string
  *                 example: Documents are not clear

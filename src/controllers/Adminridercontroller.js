@@ -32,7 +32,27 @@ export const getPendingRiders = async (req, res) => {
 // ─── Verify / Approve / Reject a rider account ──────────────────────────────
 export const verifyRider = async (req, res) => {
     const { id } = req.params;
-    const { action = "approve", reason = "" } = req.body || {};
+    const body = req.body || {};
+    const reason = typeof body.reason === "string" ? body.reason : "";
+    let action = body.action || "approve";
+
+    if (body.verified !== undefined) {
+        if (typeof body.verified !== "boolean") {
+            return res.status(400).json({
+                success: false,
+                message: "The verified field must be a boolean.",
+            });
+        }
+
+        action = body.verified ? "approve" : "reject";
+    }
+
+    if (!["approve", "reject"].includes(action)) {
+        return res.status(400).json({
+            success: false,
+            message: "Action must be approve or reject.",
+        });
+    }
 
     try {
         const rider = await RiderModel.findById(id);
