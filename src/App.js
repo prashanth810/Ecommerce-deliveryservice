@@ -29,7 +29,7 @@ if (!Envs.MONGO_URL || !Envs.JWT_SECRET || !PORT) {
 const corsOptions = {
     origin: (origin, callback) => {
         const allowedOrigins = [
-            "https://livefarmering.vercel.app",
+            "https://fresh-rider-one.vercel.app",
             "http://localhost:5173",
             "http://localhost:3000",
         ];
