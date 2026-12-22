@@ -30,9 +30,8 @@ const corsOptions = {
     origin: (origin, callback) => {
         const allowedOrigins = [
             "https://fresh-rider-one.vercel.app",
-            "https://livefarmering.vercel.app",
             "http://localhost:5173",
-            "http://localhost:3000",
+            "http://localhost:5174",
         ];
         callback(null, !origin || allowedOrigins.includes(origin));
     },
